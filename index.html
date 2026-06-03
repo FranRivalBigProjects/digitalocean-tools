@@ -7,12 +7,12 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="/digitalocean-tools/">
 
-<title>DigitalOcean Tools – Droplet Cost Calculator, Kubernetes Pricing, Autoscaling & Performance Optimization</title>
-<meta name="description" content="Free DigitalOcean tools for developers: estimate droplet and Kubernetes cluster costs, choose the right droplet size, optimize autoscaling, analyze database and load balancer performance, and tune networking and storage. No account required.">
-<meta name="keywords" content="digitalocean droplet cost calculator, digitalocean kubernetes cost tool, droplet sizing calculator digitalocean, digitalocean autoscaling optimizer, digitalocean load balancer performance, digitalocean storage optimization, digitalocean database performance tool, how to choose droplet size digitalocean, digitalocean monthly cost estimator, digitalocean kubernetes doks pricing, digitalocean app platform cost, droplet vs app platform comparison, digitalocean network latency analyzer, reduce digitalocean infrastructure costs, digitalocean spaces storage tool, digitalocean managed database optimizer, cloud cost optimization digitalocean, digitalocean deploy performance analyzer">
+<title>Kubernetes Cost Optimization for DigitalOcean – DOKS Pricing Calculator & Tools 2026</title>
+<meta name="description" content="Kubernetes cost optimization guide for DigitalOcean (DOKS). Free pricing calculator for droplets, DOKS node pools, App Platform, databases and Spaces. Cut cloud spend by 30–50% with right-sizing, autoscaling and scheduling strategies.">
+<meta name="keywords" content="kubernetes cost optimization digitalocean, digitalocean pricing calculator, doks cost calculator, digitalocean droplet cost calculator, kubernetes cost optimization for digitalocean, digitalocean kubernetes pricing, doks node pool cost, digitalocean monthly cost estimator, kubernetes cost reduction tips, right-size doks cluster, digitalocean app platform cost, digitalocean managed database pricing, digitalocean spaces cost">
 
-<meta property="og:title" content="DigitalOcean Tools - Droplet Cost, Kubernetes Pricing, Autoscaling and Performance">
-<meta property="og:description" content="10 free DigitalOcean tools: droplet cost calculator, Kubernetes pricing, autoscaling optimizer, load balancer analysis, database performance, and more.">
+<meta property="og:title" content="Kubernetes Cost Optimization for DigitalOcean – Pricing Calculator & Tools 2026">
+<meta property="og:description" content="Free DigitalOcean pricing calculator + Kubernetes cost optimization guide. Estimate DOKS, droplet, App Platform, database and Spaces costs. Cut K8s spend by 30–50%.">
 <meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +29,8 @@
     --accent-2:   #3b9eff;
     --accent-dim: rgba(0,128,255,.07);
     --teal:       #00bcd4;
+    --green:      #00e5a0;
+    --orange:     #ff8c42;
     --text:       #e2eaf4;
     --muted:      #5c7a99;
 
@@ -168,6 +170,9 @@ section:nth-of-type(3) { animation-delay: .17s; }
 section:nth-of-type(4) { animation-delay: .22s; }
 section:nth-of-type(5) { animation-delay: .27s; }
 section:nth-of-type(6) { animation-delay: .32s; }
+section:nth-of-type(7) { animation-delay: .37s; }
+section:nth-of-type(8) { animation-delay: .42s; }
+section:nth-of-type(9) { animation-delay: .47s; }
 section:last-of-type   { border-bottom: none; }
 
 .section-head {
@@ -188,6 +193,331 @@ section:last-of-type   { border-bottom: none; }
 }
 
 .section-rule { flex: 1; height: 1px; background: var(--border); }
+
+/* ── ARTICLE / GUIDE CONTENT ── */
+.guide-h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.02em;
+    margin-bottom: 10px;
+    margin-top: 36px;
+}
+
+.guide-h2:first-child { margin-top: 0; }
+
+.guide-h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+    margin-top: 24px;
+}
+
+.guide-p {
+    font-size: .92rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.guide-p strong { color: var(--text); font-weight: 600; }
+
+.guide-p code {
+    font-family: var(--font-mono);
+    font-size: .78em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-radius: 3px;
+    padding: 1px 6px;
+}
+
+/* Strategy cards */
+.strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.strategy-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--transition);
+}
+
+.strategy-card:hover { border-color: rgba(0,128,255,.35); }
+
+.strategy-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+}
+
+.strategy-num {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.strategy-title {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.strategy-body {
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.strategy-impact {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    color: var(--green);
+    background: rgba(0,229,160,.07);
+    border: 1px solid rgba(0,229,160,.2);
+    border-radius: 100px;
+    padding: 3px 10px;
+}
+
+/* Comparison table */
+.comp-table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .84rem;
+}
+
+.comp-table th {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.comp-table td {
+    padding: 11px 16px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: rgba(0,128,255,.04); }
+
+.comp-table .td-muted { color: var(--muted); font-size: .8rem; }
+.comp-table .td-accent { color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
+.comp-table .td-green { color: var(--green); font-weight: 700; }
+.comp-table .td-do { background: rgba(0,128,255,.06); }
+
+/* Checklist */
+.checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 14px;
+    font-size: .84rem;
+    color: var(--text);
+    transition: border-color var(--transition);
+}
+
+.check-item:hover { border-color: rgba(0,229,160,.3); }
+
+.check-icon {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ── PRICING CALCULATOR ── */
+.calc-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.calc-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.calc-tab {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 13px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.calc-tab:hover { color: var(--text); }
+.calc-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.calc-panel { display: none; padding: 28px; }
+.calc-panel.active { display: block; }
+
+.calc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.calc-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calc-label {
+    font-family: var(--font-mono);
+    font-size: .67rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.calc-select,
+.calc-input {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: .88rem;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+}
+
+.calc-select:focus,
+.calc-input:focus { border-color: var(--accent); }
+
+.calc-input[type="range"] {
+    padding: 6px 0;
+    cursor: pointer;
+    accent-color: var(--accent);
+    background: transparent;
+    border: none;
+}
+
+.range-val {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    color: var(--accent);
+    text-align: right;
+}
+
+.calc-result {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.result-label {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.result-price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -.03em;
+    line-height: 1;
+}
+
+.result-price .currency { font-size: 1.1rem; color: var(--muted); }
+.result-price .period { font-size: .85rem; font-weight: 400; color: var(--muted); }
+
+.result-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+}
+
+.breakdown-row {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+}
+
+.breakdown-row .bval { color: var(--text); }
+
+.calc-note {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+}
 
 /* TOOL CARDS */
 .tools-grid {
@@ -377,8 +707,47 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
     .stat-strip { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 10px; }
     .tools-grid { grid-template-columns: 1fr; }
     .use-grid   { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .calc-row, .calc-row.three { grid-template-columns: 1fr; }
+    .comp-table th, .comp-table td { font-size: .75rem; padding: 9px 10px; }
+    .result-breakdown { align-items: flex-start; }
 }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does DigitalOcean Kubernetes (DOKS) cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The DOKS control plane is free. You pay only for worker nodes. A minimal 3-node cluster with s-2vcpu-4gb nodes costs ~$72/month. A HA cluster with s-4vcpu-8gb nodes runs ~$144/month. Node pools support autoscaling so you can reduce costs during low traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I optimize Kubernetes costs on DigitalOcean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The biggest levers are: (1) right-size resource requests using actual P95 usage data — typically saves 20-30%; (2) enable cluster autoscaler with aggressive scale-down settings; (3) schedule dev/staging clusters to scale to zero outside business hours — saves 65-70% on non-production; (4) install Kubecost or OpenCost for cost visibility by namespace; (5) use the smallest node type that meets your workload — s-2vcpu-4gb at $24/month covers most startup workloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a DigitalOcean droplet cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DigitalOcean droplet pricing starts at $4/month (1 vCPU, 512MB RAM). Production workloads typically use the $12–$48/month range. Premium Intel and AMD droplets cost 10–20% more but deliver better single-thread performance. Pricing is billed hourly."
+      }
+    }
+  ]
+}
+</script>
+
 </head>
 
 <body>
@@ -387,28 +756,416 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
     <header>
         <div class="header-badge"><span class="badge-dot"></span>DigitalOcean Toolkit</div>
         <h1>
-            <span class="hl">DigitalOcean</span> Tools —<br>
-            Droplet Cost, <span class="hl2">Kubernetes</span><br>
-            &amp; Performance
+            <span class="hl">Kubernetes Cost</span><br>
+            Optimization for<br>
+            <span class="hl2">DigitalOcean</span>
         </h1>
         <div class="header-body">
             <p>
-                10 free tools for developers on DigitalOcean. Estimate droplet and Kubernetes costs,
-                choose the right instance size, optimize autoscaling, analyze database and load balancer
-                performance, and tune networking and storage.
+                Complete guide to reducing DOKS and droplet costs — right-sizing, autoscaling, scheduling, and cost visibility. Plus a free DigitalOcean pricing calculator and 10 developer tools.
             </p>
             <div class="stat-strip">
+                <div class="stat-row">Avg savings <span class="val">30–50%</span></div>
                 <div class="stat-row">Tools <span class="val">10</span></div>
-                <div class="stat-row">Platform <span class="val">DigitalOcean</span></div>
                 <div class="stat-row">Account required <span class="val">No</span></div>
             </div>
         </div>
     </header>
 
+    <!-- ── GUIDE: K8s Cost Optimization ── -->
+    <section>
+        <div class="section-head">
+            <h2>Kubernetes Cost Optimization for DigitalOcean</h2>
+            <span class="section-rule"></span>
+        </div>
+
+        <p class="guide-p">
+            The average Kubernetes cluster runs at <strong>35–50% resource utilization</strong>. On DigitalOcean DOKS, that means you're paying for nodes that sit mostly idle. For a 5-node cluster at $24/node, that's ~$60/month in pure waste — before accounting for bandwidth, load balancers, and managed database over-provisioning. The strategies below target the highest-impact optimizations for DOKS specifically.
+        </p>
+
+        <div class="strategy-grid">
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 01</div>
+                <div class="strategy-title">Right-Size Resource Requests</div>
+                <div class="strategy-body">
+                    Most teams set CPU and memory requests from documentation guesses. Measure actual P95 usage over 7–14 days with Prometheus (<code>container_cpu_usage_seconds_total</code>, <code>container_memory_working_set_bytes</code>). Set requests to P95, limits to 2–3× requests. Use VPA in <code>recommend</code> mode first to validate before auto-applying.
+                </div>
+                <div class="strategy-impact">↓ 20–30% cluster cost</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 02</div>
+                <div class="strategy-title">Tune DOKS Cluster Autoscaler</div>
+                <div class="strategy-body">
+                    DOKS cluster autoscaler adds nodes when pods are unschedulable and removes them when underutilized. For cost optimization: set <code>scale-down-utilization-threshold</code> to <code>0.5</code>, <code>scale-down-delay-after-add</code> to <code>10m</code>, and <code>scale-down-unneeded-time</code> to <code>10m</code>. Pair with HPA targeting 70% CPU so pods scale before nodes do.
+                </div>
+                <div class="strategy-impact">↓ 15–25% node costs</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 03</div>
+                <div class="strategy-title">Schedule Non-Production to Zero</div>
+                <div class="strategy-body">
+                    Dev and staging clusters used only during business hours (10h/day, 5 days/week) run 70% of the time idle. Use <strong>kube-downscaler</strong> to annotate namespaces with business hours and scale deployments to zero replicas automatically. Combined with DOKS autoscaler, nodes drain and are removed within 10–15 minutes of pods scaling to zero.
+                </div>
+                <div class="strategy-impact">↓ 65–70% non-prod cost</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 04</div>
+                <div class="strategy-title">Install Cost Visibility (Kubecost)</div>
+                <div class="strategy-body">
+                    You can't optimize what you can't see. Install Kubecost on DOKS with a single Helm chart: <code>helm install kubecost kubecost/cost-analyzer</code>. It allocates costs per namespace, deployment, and label in real time — turning your DigitalOcean invoice into actionable data. The free tier covers single-cluster monitoring. OpenCost is the open-source alternative for Grafana-based dashboards.
+                </div>
+                <div class="strategy-impact">Identifies specific waste</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 05</div>
+                <div class="strategy-title">Choose the Right Node Type</div>
+                <div class="strategy-body">
+                    DOKS node pools support Basic, General Purpose, CPU-Optimized, and Memory-Optimized droplets. Most web workloads run efficiently on <strong>s-2vcpu-4gb ($24/mo)</strong>. CPU-bound workloads (ML inference, compilation) benefit from c-2 ($42/mo) nodes. Over-provisioning with g-2vcpu-8gb ($63/mo) when s-2vcpu-4gb suffices nearly triples node cost for no performance gain.
+                </div>
+                <div class="strategy-impact">↓ up to 60% per node</div>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-num">Strategy 06</div>
+                <div class="strategy-title">Clean Up Orphaned Resources</div>
+                <div class="strategy-body">
+                    Unused DigitalOcean Load Balancers cost $12/mo each. Unattached Block Storage volumes bill at $0.10/GB/mo. Floating IPs cost $4/mo when unassigned. Run <code>doctl compute volume list</code> and <code>doctl compute load-balancer list</code> monthly to identify and delete orphaned resources — these accumulate silently after cluster teardowns.
+                </div>
+                <div class="strategy-impact">Eliminates silent waste</div>
+            </div>
+
+        </div>
+
+        <!-- Provider comparison table -->
+        <h2 class="guide-h2" style="margin-top:36px;">DOKS vs Other Managed Kubernetes — Cost Comparison 2026</h2>
+        <p class="guide-p">For startups and small teams, DigitalOcean DOKS consistently offers the best balance of cost, simplicity, and managed features. Here's how it stacks up for a typical 3-node production cluster:</p>
+
+        <div class="comp-table-wrap">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>Provider</th>
+                        <th>Control Plane</th>
+                        <th>3-Node (4GB RAM each)</th>
+                        <th>Monthly Total</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AWS EKS</strong></td>
+                        <td class="td-accent">$73/mo</td>
+                        <td class="td-muted">~$150/mo (t3.medium)</td>
+                        <td class="td-accent">~$223/mo</td>
+                        <td class="td-muted">AWS-integrated, large scale</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Azure AKS</strong></td>
+                        <td class="td-accent">Free</td>
+                        <td class="td-muted">~$175/mo (B2s)</td>
+                        <td class="td-accent">~$175/mo</td>
+                        <td class="td-muted">Microsoft ecosystem</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GKE Standard</strong></td>
+                        <td class="td-accent">$73/mo</td>
+                        <td class="td-muted">~$120/mo (e2-medium)</td>
+                        <td class="td-accent">~$193/mo</td>
+                        <td class="td-muted">GCP workloads</td>
+                    </tr>
+                    <tr class="td-do">
+                        <td><strong>DigitalOcean DOKS</strong></td>
+                        <td class="td-green">Free</td>
+                        <td class="td-muted">~$72/mo (s-2vcpu-4gb)</td>
+                        <td class="td-green">~$72/mo</td>
+                        <td class="td-muted">Startups, small teams, simplicity</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Linode LKE</strong></td>
+                        <td class="td-accent">Free</td>
+                        <td class="td-muted">~$72/mo</td>
+                        <td class="td-accent">~$72/mo</td>
+                        <td class="td-muted">Budget, similar to DO</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Checklist -->
+        <h2 class="guide-h2">DOKS Cost Optimization Checklist</h2>
+        <div class="checklist">
+            <div class="check-item"><span class="check-icon">[x]</span>Resource requests set on every pod (not defaults)</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Requests based on P95 observed usage, not guesses</div>
+            <div class="check-item"><span class="check-icon">[x]</span>HPA configured for variable-traffic workloads</div>
+            <div class="check-item"><span class="check-icon">[x]</span>DOKS cluster autoscaler enabled with 0.5 threshold</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Dev/staging scaled to zero outside business hours</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Kubecost or OpenCost installed for namespace billing</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Node type matched to actual workload profile</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Orphaned load balancers and volumes cleaned up</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Unused PVCs and floating IPs removed monthly</div>
+            <div class="check-item"><span class="check-icon">[x]</span>Regular cost review with Kubecost savings insights</div>
+        </div>
+    </section>
+
+    <!-- ── PRICING CALCULATOR ── -->
+    <section>
+        <div class="section-head">
+            <h2>DigitalOcean Pricing Calculator</h2>
+            <span class="section-rule"></span>
+        </div>
+        <p class="guide-p" style="margin-bottom:20px;">
+            Estimate your DigitalOcean monthly costs across droplets, Kubernetes node pools, App Platform, managed databases, and Spaces storage. All pricing reflects 2026 DigitalOcean public rates.
+        </p>
+
+        <div class="calc-wrap">
+            <div class="calc-tabs">
+                <button class="calc-tab active" onclick="switchTab(this,'tab-droplet')">Droplets</button>
+                <button class="calc-tab" onclick="switchTab(this,'tab-k8s')">Kubernetes (DOKS)</button>
+                <button class="calc-tab" onclick="switchTab(this,'tab-app')">App Platform</button>
+                <button class="calc-tab" onclick="switchTab(this,'tab-db')">Managed Database</button>
+                <button class="calc-tab" onclick="switchTab(this,'tab-storage')">Spaces / Block Storage</button>
+            </div>
+
+            <!-- DROPLETS -->
+            <div class="calc-panel active" id="tab-droplet">
+                <div class="calc-row three">
+                    <div class="calc-field">
+                        <span class="calc-label">Droplet Type</span>
+                        <select class="calc-select" id="d-type" onchange="calcDroplet()">
+                            <optgroup label="Basic">
+                                <option value="4">Basic 1vCPU 512MB — $4/mo</option>
+                                <option value="6">Basic 1vCPU 1GB — $6/mo</option>
+                                <option value="12" selected>Basic 1vCPU 2GB — $12/mo</option>
+                                <option value="18">Basic 2vCPU 2GB — $18/mo</option>
+                                <option value="24">Basic 2vCPU 4GB — $24/mo</option>
+                                <option value="48">Basic 4vCPU 8GB — $48/mo</option>
+                                <option value="96">Basic 8vCPU 16GB — $96/mo</option>
+                            </optgroup>
+                            <optgroup label="General Purpose">
+                                <option value="63">General Purpose 2vCPU 8GB — $63/mo</option>
+                                <option value="105">General Purpose 4vCPU 16GB — $105/mo</option>
+                                <option value="210">General Purpose 8vCPU 32GB — $210/mo</option>
+                            </optgroup>
+                            <optgroup label="CPU-Optimized">
+                                <option value="42">CPU-Opt 2vCPU 4GB — $42/mo</option>
+                                <option value="84">CPU-Opt 4vCPU 8GB — $84/mo</option>
+                                <option value="168">CPU-Opt 8vCPU 16GB — $168/mo</option>
+                            </optgroup>
+                            <optgroup label="Memory-Optimized">
+                                <option value="84">Mem-Opt 2vCPU 16GB — $84/mo</option>
+                                <option value="168">Mem-Opt 4vCPU 32GB — $168/mo</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Number of Droplets</span>
+                        <input type="number" class="calc-input" id="d-count" value="1" min="1" max="500" onchange="calcDroplet()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Hours per Month</span>
+                        <input type="number" class="calc-input" id="d-hours" value="720" min="1" max="720" onchange="calcDroplet()">
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Extra Bandwidth (GB over 1TB free)</span>
+                        <input type="number" class="calc-input" id="d-bw" value="0" min="0" onchange="calcDroplet()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Block Storage Volumes (GB)</span>
+                        <input type="number" class="calc-input" id="d-vol" value="0" min="0" onchange="calcDroplet()">
+                    </div>
+                </div>
+                <div class="calc-result" id="res-droplet">
+                    <div>
+                        <div class="result-label">Estimated Monthly Cost</div>
+                        <div class="result-price"><span class="currency">$</span><span id="d-total">12.00</span> <span class="period">/mo</span></div>
+                    </div>
+                    <div class="result-breakdown" id="d-breakdown"></div>
+                </div>
+                <p class="calc-note">Bandwidth: first 1TB/droplet free, then $0.01/GB. Block Storage: $0.10/GB/mo. Prices are estimated — verify at digitalocean.com/pricing.</p>
+            </div>
+
+            <!-- DOKS -->
+            <div class="calc-panel" id="tab-k8s">
+                <div class="calc-row three">
+                    <div class="calc-field">
+                        <span class="calc-label">Node Type</span>
+                        <select class="calc-select" id="k-type" onchange="calcK8s()">
+                            <option value="12">Basic s-1vcpu-2gb — $12/node/mo</option>
+                            <option value="18">Basic s-2vcpu-2gb — $18/node/mo</option>
+                            <option value="24" selected>Basic s-2vcpu-4gb — $24/node/mo</option>
+                            <option value="48">Basic s-4vcpu-8gb — $48/node/mo</option>
+                            <option value="96">Basic s-8vcpu-16gb — $96/node/mo</option>
+                            <option value="63">General Purpose g-2vcpu-8gb — $63/node/mo</option>
+                            <option value="105">General Purpose g-4vcpu-16gb — $105/node/mo</option>
+                            <option value="42">CPU-Opt c-2vcpu-4gb — $42/node/mo</option>
+                            <option value="84">CPU-Opt c-4vcpu-8gb — $84/node/mo</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Nodes per Pool</span>
+                        <input type="number" class="calc-input" id="k-nodes" value="3" min="1" max="100" onchange="calcK8s()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Number of Node Pools</span>
+                        <input type="number" class="calc-input" id="k-pools" value="1" min="1" max="10" onchange="calcK8s()">
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Load Balancers</span>
+                        <input type="number" class="calc-input" id="k-lb" value="1" min="0" max="20" onchange="calcK8s()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Estimated Uptime (%)</span>
+                        <input type="number" class="calc-input" id="k-uptime" value="100" min="1" max="100" onchange="calcK8s()">
+                    </div>
+                </div>
+                <div class="calc-result" id="res-k8s">
+                    <div>
+                        <div class="result-label">Estimated Monthly DOKS Cost</div>
+                        <div class="result-price"><span class="currency">$</span><span id="k-total">84.00</span> <span class="period">/mo</span></div>
+                    </div>
+                    <div class="result-breakdown" id="k-breakdown"></div>
+                </div>
+                <p class="calc-note">DOKS control plane is free. Load balancers: $12/mo each. Prices are estimated — verify at digitalocean.com/pricing.</p>
+            </div>
+
+            <!-- APP PLATFORM -->
+            <div class="calc-panel" id="tab-app">
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Instance Plan</span>
+                        <select class="calc-select" id="a-plan" onchange="calcApp()">
+                            <option value="0">Starter (Static sites) — Free</option>
+                            <option value="5" selected>Basic (512MB RAM, 1vCPU) — $5/mo</option>
+                            <option value="10">Professional (1GB RAM, 1vCPU) — $10/mo</option>
+                            <option value="22">Professional (2GB RAM, 2vCPU) — $22/mo</option>
+                            <option value="50">Professional (4GB RAM, 4vCPU) — $50/mo</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Instance Count</span>
+                        <input type="number" class="calc-input" id="a-count" value="1" min="1" max="50" onchange="calcApp()">
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Additional Components (workers, jobs)</span>
+                        <input type="number" class="calc-input" id="a-extra" value="0" min="0" onchange="calcApp()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Extra Component Plan $/mo</span>
+                        <input type="number" class="calc-input" id="a-extra-cost" value="5" min="0" onchange="calcApp()">
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <div>
+                        <div class="result-label">Estimated Monthly App Platform Cost</div>
+                        <div class="result-price"><span class="currency">$</span><span id="a-total">5.00</span> <span class="period">/mo</span></div>
+                    </div>
+                    <div class="result-breakdown" id="a-breakdown"></div>
+                </div>
+                <p class="calc-note">Prices are estimated — verify at digitalocean.com/pricing.</p>
+            </div>
+
+            <!-- MANAGED DB -->
+            <div class="calc-panel" id="tab-db">
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Database Engine</span>
+                        <select class="calc-select" id="db-engine" onchange="calcDB()">
+                            <option value="pg">PostgreSQL</option>
+                            <option value="mysql">MySQL</option>
+                            <option value="redis">Redis</option>
+                            <option value="mongo">MongoDB</option>
+                            <option value="kafka">Kafka</option>
+                            <option value="os">OpenSearch</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Plan Size</span>
+                        <select class="calc-select" id="db-plan" onchange="calcDB()">
+                            <option value="15" selected>Basic (1vCPU, 1GB RAM) — $15/mo</option>
+                            <option value="30">Basic (1vCPU, 2GB RAM) — $30/mo</option>
+                            <option value="60">Basic (2vCPU, 4GB RAM) — $60/mo</option>
+                            <option value="120">General (2vCPU, 8GB RAM) — $120/mo</option>
+                            <option value="215">General (4vCPU, 16GB RAM) — $215/mo</option>
+                            <option value="430">General (8vCPU, 32GB RAM) — $430/mo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Standby Nodes (for HA)</span>
+                        <select class="calc-select" id="db-standby" onchange="calcDB()">
+                            <option value="0">No standby (single node)</option>
+                            <option value="1">1 standby (recommended)</option>
+                            <option value="2">2 standbys (high HA)</option>
+                        </select>
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Extra Storage (GB over included)</span>
+                        <input type="number" class="calc-input" id="db-storage" value="0" min="0" onchange="calcDB()">
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <div>
+                        <div class="result-label">Estimated Monthly DB Cost</div>
+                        <div class="result-price"><span class="currency">$</span><span id="db-total">15.00</span> <span class="period">/mo</span></div>
+                    </div>
+                    <div class="result-breakdown" id="db-breakdown"></div>
+                </div>
+                <p class="calc-note">Standby nodes billed at primary node rate. Extra storage: ~$0.115/GB/mo. Prices are estimated — verify at digitalocean.com/pricing.</p>
+            </div>
+
+            <!-- SPACES / BLOCK STORAGE -->
+            <div class="calc-panel" id="tab-storage">
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Spaces Storage Used (GB)</span>
+                        <input type="number" class="calc-input" id="sp-gb" value="50" min="0" onchange="calcStorage()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Spaces Outbound Transfer (GB/mo)</span>
+                        <input type="number" class="calc-input" id="sp-bw" value="100" min="0" onchange="calcStorage()">
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <span class="calc-label">Block Storage Volumes (GB total)</span>
+                        <input type="number" class="calc-input" id="bs-gb" value="0" min="0" onchange="calcStorage()">
+                    </div>
+                    <div class="calc-field">
+                        <span class="calc-label">Spaces CDN Enabled</span>
+                        <select class="calc-select" id="sp-cdn" onchange="calcStorage()">
+                            <option value="0">No CDN</option>
+                            <option value="1">CDN enabled ($0.01/GB over 1TB)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <div>
+                        <div class="result-label">Estimated Monthly Storage Cost</div>
+                        <div class="result-price"><span class="currency">$</span><span id="sp-total">5.00</span> <span class="period">/mo</span></div>
+                    </div>
+                    <div class="result-breakdown" id="sp-breakdown"></div>
+                </div>
+                <p class="calc-note">Spaces: $5/mo flat includes 250GB + 1TB transfer. Extra storage $0.02/GB, extra transfer $0.01/GB. Block Storage: $0.10/GB/mo. Prices are estimated.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- COST & SIZING -->
     <section>
         <div class="section-head">
-            <h2>Cost &amp; Resource Optimization</h2>
+            <h2>Cost &amp; Resource Optimization Tools</h2>
             <span class="section-rule"></span>
         </div>
         <div class="tools-grid">
@@ -423,7 +1180,7 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
             <a class="tool" href="/digitalocean-tools/k8s-cost/">
                 <span class="tool-path">digitalocean-tools/k8s-cost/</span>
                 <span class="tool-name">Kubernetes Cluster Cost Tool</span>
-                <span class="tool-desc">Estimate DOKS (DigitalOcean Kubernetes) cluster costs by node pool size, node type, and region. Calculate total monthly cost including control plane fees.</span>
+                <span class="tool-desc">Estimate DOKS cluster costs by node pool size, node type, and region. Calculate total monthly cost including control plane fees.</span>
                 <span class="tool-cta">Open K8s Cost Tool</span>
             </a>
 
@@ -526,6 +1283,7 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
             <span class="section-rule"></span>
         </div>
         <div class="use-grid">
+            <div class="use-item"><span class="use-arrow">-&gt;</span>Kubernetes cost optimization for DigitalOcean DOKS clusters</div>
             <div class="use-item"><span class="use-arrow">-&gt;</span>Estimating monthly droplet costs before scaling up a production app</div>
             <div class="use-item"><span class="use-arrow">-&gt;</span>Choosing between App Platform and droplets for a new deployment</div>
             <div class="use-item"><span class="use-arrow">-&gt;</span>Comparing Basic vs Premium AMD droplet cost-performance ratio</div>
@@ -534,6 +1292,7 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
             <div class="use-item"><span class="use-arrow">-&gt;</span>Configuring load balancer health checks for zero-downtime deploys</div>
             <div class="use-item"><span class="use-arrow">-&gt;</span>Calculating Spaces storage cost vs Block Storage for media files</div>
             <div class="use-item"><span class="use-arrow">-&gt;</span>Tuning autoscaling policies to handle traffic spikes without over-provisioning</div>
+            <div class="use-item"><span class="use-arrow">-&gt;</span>Scheduling non-production DOKS clusters to scale to zero overnight</div>
         </div>
     </section>
 
@@ -546,33 +1305,38 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
         <div class="faq-list">
 
             <div class="faq-item">
-                <p class="faq-q">How much does a DigitalOcean droplet cost?</p>
-                <p class="faq-a">DigitalOcean droplet pricing starts at $4/month for the smallest Basic droplet (1 vCPU, 512MB RAM). Production workloads typically use the $12–$48/month tier (1–4 vCPU, 2–8GB RAM). Premium Intel and Premium AMD droplets cost 10–20% more but offer dedicated vCPUs with better single-thread performance. Pricing is billed hourly, so a $48/month droplet costs $0.071/hour. Use our Droplet Cost Calculator to estimate total monthly spend including bandwidth and storage add-ons.</p>
-            </div>
-
-            <div class="faq-item">
-                <p class="faq-q">Should I use DigitalOcean App Platform or a droplet?</p>
-                <p class="faq-a">App Platform is better for web apps, APIs, and static sites where you want a managed deployment pipeline without server management. Droplets give you full control over the server — better for custom configurations, databases, or workloads requiring root access. App Platform's Starter tier (static sites, 3 apps) is free. Basic tier starts at $5/month per component. Droplets become more cost-effective at scale, but App Platform saves significant DevOps time for smaller teams.</p>
+                <p class="faq-q">How do I optimize Kubernetes costs on DigitalOcean?</p>
+                <p class="faq-a">The highest-impact optimizations for DOKS are: (1) right-size pod resource requests using P95 observed usage — typically saves 20–30%; (2) enable cluster autoscaler with <code>scale-down-utilization-threshold: 0.5</code>; (3) schedule dev/staging to zero replicas outside business hours using kube-downscaler — saves 65–70% on non-production; (4) install Kubecost for per-namespace cost visibility; (5) audit orphaned load balancers ($12/mo each) and unattached Block Storage volumes monthly.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">How much does DigitalOcean Kubernetes (DOKS) cost?</p>
-                <p class="faq-a">The DOKS control plane is free. You only pay for the worker nodes (droplets in a node pool). A minimal production cluster with 3x s-2vcpu-4gb nodes costs around $72/month ($24/node). For HA workloads, 3x s-4vcpu-8gb runs about $144/month. Node pools support autoscaling, so you can scale down to 1 node during low traffic and scale out during spikes. Use our Kubernetes Cost Tool to model different node pool configurations.</p>
+                <p class="faq-a">The DOKS control plane is free. You only pay for the worker nodes (droplets in node pools). A minimal production cluster with 3× s-2vcpu-4gb nodes costs ~$72/month ($24/node). A HA cluster with 3× s-4vcpu-8gb runs ~$144/month. Each Kubernetes LoadBalancer service provisions a DigitalOcean Load Balancer at $12/month. Use the calculator above to model your specific configuration.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">How much does a DigitalOcean droplet cost?</p>
+                <p class="faq-a">DigitalOcean droplet pricing starts at $4/month for the smallest Basic droplet (1 vCPU, 512MB RAM). Production workloads typically use the $12–$48/month tier (1–4 vCPU, 2–8GB RAM). Premium Intel and Premium AMD droplets cost 10–20% more but offer dedicated vCPUs with better single-thread performance. Pricing is billed hourly, so a $48/month droplet costs $0.071/hour.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-q">Should I use DigitalOcean App Platform or a droplet?</p>
+                <p class="faq-a">App Platform is better for web apps, APIs, and static sites where you want a managed deployment pipeline without server management. Droplets give you full control — better for custom configurations, databases, or workloads requiring root access. App Platform's Starter tier (static sites, 3 apps) is free. Basic tier starts at $5/month per component. Droplets become more cost-effective at scale, but App Platform saves significant DevOps time for smaller teams.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">How do I reduce DigitalOcean costs?</p>
-                <p class="faq-a">The most impactful optimizations: (1) right-size droplets — a droplet at 10% CPU utilization can usually be downsized; (2) enable droplet autoscaling and scale to zero during off-hours; (3) use App Platform for simple web apps instead of always-on droplets; (4) optimize your managed database tier — the smallest PostgreSQL plan ($15/month) handles most startups; (5) move static assets to Spaces ($5/month flat) instead of storing on droplet block storage. Monitoring with <code>doctl monitoring</code> identifies idle resources.</p>
+                <p class="faq-a">The most impactful optimizations: (1) right-size droplets — a droplet at 10% CPU utilization can usually be downsized; (2) enable DOKS autoscaling and scale to zero during off-hours; (3) use App Platform for simple web apps instead of always-on droplets; (4) start with the smallest managed database plan ($15/month for PostgreSQL) and scale only when metrics justify it; (5) move static assets to Spaces ($5/month flat for 250GB) instead of Block Storage. Use <code>doctl monitoring</code> to identify idle resources.</p>
             </div>
 
             <div class="faq-item">
                 <p class="faq-q">What is DigitalOcean Spaces and when should I use it?</p>
-                <p class="faq-a">DigitalOcean Spaces is S3-compatible object storage. It costs $5/month flat for 250GB of storage and 1TB of outbound transfer — significantly cheaper than Block Storage for large media files, backups, or static assets. Use Spaces for: user uploads, static website assets, database backups, and log archives. Use Block Storage (volumes) for databases, application data that needs low-latency disk access, or workloads requiring a mounted filesystem. Spaces has a CDN add-on for $0.01/GB transfer.</p>
+                <p class="faq-a">DigitalOcean Spaces is S3-compatible object storage at $5/month flat for 250GB + 1TB outbound transfer. Use Spaces for user uploads, static website assets, database backups, and log archives. Use Block Storage (volumes) for databases or workloads requiring a mounted filesystem with low-latency disk access. Spaces has a CDN add-on for $0.01/GB transfer beyond the included 1TB.</p>
             </div>
 
             <div class="faq-item">
-                <p class="faq-q">How does DigitalOcean autoscaling work?</p>
-                <p class="faq-a">DigitalOcean supports autoscaling for App Platform (automatic horizontal scaling) and DOKS node pools (cluster autoscaler). For droplets, you can build autoscaling using the DigitalOcean API or Terraform with custom scaling logic. DOKS cluster autoscaler adds/removes nodes based on pending pods and underutilization. App Platform scales component instances automatically based on CPU utilization. Set target utilization at 60–70% to ensure capacity before requests start failing during scale-up latency.</p>
+                <p class="faq-q">How does DigitalOcean autoscaling work for Kubernetes?</p>
+                <p class="faq-a">DOKS cluster autoscaler adds nodes when pods are pending (unschedulable due to insufficient resources) and removes nodes when underutilized. Configure with: <code>scale-down-utilization-threshold: 0.5</code>, <code>scale-down-delay-after-add: 10m</code>, and <code>scale-down-unneeded-time: 10m</code>. Pair with HPA targeting 70% CPU utilization so pods scale horizontally before new nodes are needed. This combination keeps cluster size tightly matched to actual demand.</p>
             </div>
 
         </div>
@@ -585,32 +1349,151 @@ footer p { font-family: var(--font-mono); font-size: .7rem; color: var(--muted);
             <span class="section-rule"></span>
         </div>
         <div class="tag-cloud">
+            <span class="tag">kubernetes cost optimization digitalocean</span>
+            <span class="tag">kubernetes cost optimization for digitalocean</span>
+            <span class="tag">digitalocean pricing calculator</span>
+            <span class="tag">doks cost calculator</span>
+            <span class="tag">digitalocean kubernetes pricing 2026</span>
+            <span class="tag">how to reduce doks costs</span>
             <span class="tag">digitalocean droplet cost calculator</span>
-            <span class="tag">digitalocean kubernetes pricing doks</span>
-            <span class="tag">how to choose droplet size digitalocean</span>
-            <span class="tag">digitalocean autoscaling setup guide</span>
+            <span class="tag">right-size kubernetes doks</span>
+            <span class="tag">kube-downscaler digitalocean</span>
+            <span class="tag">kubecost doks setup</span>
             <span class="tag">digitalocean app platform vs droplet</span>
-            <span class="tag">digitalocean managed postgresql optimizer</span>
-            <span class="tag">digitalocean load balancer configuration</span>
-            <span class="tag">digitalocean spaces vs block storage</span>
+            <span class="tag">digitalocean managed postgresql pricing</span>
+            <span class="tag">digitalocean spaces vs block storage cost</span>
+            <span class="tag">doks node pool autoscaling</span>
             <span class="tag">reduce digitalocean monthly costs</span>
+            <span class="tag">digitalocean load balancer cost</span>
+            <span class="tag">cloud cost optimization digitalocean 2026</span>
             <span class="tag">digitalocean premium amd vs basic droplet</span>
-            <span class="tag">doks node pool autoscaling tool</span>
             <span class="tag">digitalocean bandwidth cost calculator</span>
             <span class="tag">digitalocean vpc network analyzer</span>
-            <span class="tag">digitalocean redis managed database</span>
-            <span class="tag">digitalocean deploy zero downtime</span>
-            <span class="tag">cloud cost optimization digitalocean 2025</span>
         </div>
     </section>
 
     <footer>
         <div class="footer-inner">
             <span class="footer-brand">DigitalOcean Tools</span>
-            <p>10 free tools for developers on DigitalOcean.</p>
+            <p>Kubernetes cost optimization guide + 10 free tools for developers on DigitalOcean.</p>
         </div>
     </footer>
 
 </div>
+
+<script>
+// ── TAB SWITCHER ──
+function switchTab(btn, panelId) {
+    document.querySelectorAll('.calc-tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.calc-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+}
+
+// ── DROPLET CALCULATOR ──
+function calcDroplet() {
+    var price = parseFloat(document.getElementById('d-type').value);
+    var count = parseInt(document.getElementById('d-count').value) || 1;
+    var hours = parseInt(document.getElementById('d-hours').value) || 720;
+    var bw    = parseFloat(document.getElementById('d-bw').value) || 0;
+    var vol   = parseFloat(document.getElementById('d-vol').value) || 0;
+
+    var ratio      = hours / 720;
+    var dropletCost = price * count * ratio;
+    var bwCost     = bw * 0.01;
+    var volCost    = vol * 0.10;
+    var total      = dropletCost + bwCost + volCost;
+
+    document.getElementById('d-total').textContent = total.toFixed(2);
+    document.getElementById('d-breakdown').innerHTML =
+        '<div class="breakdown-row">Droplets <span class="bval">$' + dropletCost.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Bandwidth <span class="bval">$' + bwCost.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Block Storage <span class="bval">$' + volCost.toFixed(2) + '</span></div>';
+}
+
+// ── DOKS CALCULATOR ──
+function calcK8s() {
+    var nodePrice = parseFloat(document.getElementById('k-type').value);
+    var nodes     = parseInt(document.getElementById('k-nodes').value) || 1;
+    var pools     = parseInt(document.getElementById('k-pools').value) || 1;
+    var lbs       = parseInt(document.getElementById('k-lb').value) || 0;
+    var uptime    = parseFloat(document.getElementById('k-uptime').value) || 100;
+
+    var ratio     = uptime / 100;
+    var nodesCost = nodePrice * nodes * pools * ratio;
+    var lbCost    = lbs * 12;
+    var total     = nodesCost + lbCost;
+
+    document.getElementById('k-total').textContent = total.toFixed(2);
+    document.getElementById('k-breakdown').innerHTML =
+        '<div class="breakdown-row">Control plane <span class="bval">$0.00 (free)</span></div>' +
+        '<div class="breakdown-row">Node pools <span class="bval">$' + nodesCost.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Load balancers <span class="bval">$' + lbCost.toFixed(2) + '</span></div>';
+}
+
+// ── APP PLATFORM CALCULATOR ──
+function calcApp() {
+    var plan      = parseFloat(document.getElementById('a-plan').value);
+    var count     = parseInt(document.getElementById('a-count').value) || 1;
+    var extra     = parseInt(document.getElementById('a-extra').value) || 0;
+    var extraCost = parseFloat(document.getElementById('a-extra-cost').value) || 0;
+
+    var main  = plan * count;
+    var other = extra * extraCost;
+    var total = main + other;
+
+    document.getElementById('a-total').textContent = total.toFixed(2);
+    document.getElementById('a-breakdown').innerHTML =
+        '<div class="breakdown-row">Main instances <span class="bval">$' + main.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Extra components <span class="bval">$' + other.toFixed(2) + '</span></div>';
+}
+
+// ── MANAGED DB CALCULATOR ──
+function calcDB() {
+    var plan     = parseFloat(document.getElementById('db-plan').value);
+    var standby  = parseInt(document.getElementById('db-standby').value) || 0;
+    var storage  = parseFloat(document.getElementById('db-storage').value) || 0;
+
+    var primary  = plan;
+    var standbyCost = plan * standby;
+    var storageCost = storage * 0.115;
+    var total    = primary + standbyCost + storageCost;
+
+    document.getElementById('db-total').textContent = total.toFixed(2);
+    document.getElementById('db-breakdown').innerHTML =
+        '<div class="breakdown-row">Primary node <span class="bval">$' + primary.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Standby nodes <span class="bval">$' + standbyCost.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Extra storage <span class="bval">$' + storageCost.toFixed(2) + '</span></div>';
+}
+
+// ── SPACES CALCULATOR ──
+function calcStorage() {
+    var spGb  = parseFloat(document.getElementById('sp-gb').value) || 0;
+    var spBw  = parseFloat(document.getElementById('sp-bw').value) || 0;
+    var bsGb  = parseFloat(document.getElementById('bs-gb').value) || 0;
+
+    // Spaces: flat $5 includes 250GB + 1TB
+    var spacesBase  = spGb > 0 ? 5 : 0;
+    var spaceExtra  = Math.max(0, spGb - 250) * 0.02;
+    var bwExtra     = Math.max(0, spBw - 1024) * 0.01;
+    var blockCost   = bsGb * 0.10;
+    var total       = spacesBase + spaceExtra + bwExtra + blockCost;
+
+    document.getElementById('sp-total').textContent = total.toFixed(2);
+    document.getElementById('sp-breakdown').innerHTML =
+        '<div class="breakdown-row">Spaces base <span class="bval">$' + spacesBase.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Extra storage <span class="bval">$' + spaceExtra.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Extra transfer <span class="bval">$' + bwExtra.toFixed(2) + '</span></div>' +
+        '<div class="breakdown-row">Block Storage <span class="bval">$' + blockCost.toFixed(2) + '</span></div>';
+}
+
+// init
+calcDroplet();
+calcK8s();
+calcApp();
+calcDB();
+calcStorage();
+</script>
+
 </body>
 </html>
